@@ -1,0 +1,17 @@
+{
+  "executedAt": "2026-12-03T08:05:50.220Z",
+  "environment": "latest dist/boot.js against newly migrated and seeded empty database",
+  "englishHomepage": {
+    "status": 200,
+    "requiredSlogan": true
+  },
+  "frenchHomepage": {
+    "status": 200,
+    "requiredSlogan": true
+  },
+  "publicPageApi": {
+    "status": 200,
+    "returnedPublishedAbout": true
+  },
+  "result": "PASS"
+}

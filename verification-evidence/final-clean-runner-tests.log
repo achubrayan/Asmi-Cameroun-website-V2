@@ -1,0 +1,62 @@
+
+> my-app@0.0.0 test:ci
+> vitest run --exclude=api/storage.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/mnt/agents/output/app[39m
+
+ [32m✓[39m api/v21-platform.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 10603[2mms[22m[39m
+     [33m[2m✓[22m[39m edits, reorders and publishes homepage sections without exposing a draft [33m 1882[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes a bilingual article through independent review [33m 1164[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps programme background, objectives and activities distinct [33m 1166[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a global setting draft private until independent executive publication [33m 1341[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes approved aggregates while suppressing unsafe small cells [33m 1076[2mms[22m[39m
+     [33m[2m✓[22m[39m records restricted form review and audit attribution [33m 808[2mms[22m[39m
+     [33m[2m✓[22m[39m queues minimal mock notifications and records transport acceptance honestly [33m 445[2mms[22m[39m
+     [33m[2m✓[22m[39m records a retryable failure when no transport is configured [33m 445[2mms[22m[39m
+     [33m[2m✓[22m[39m revokes sessions on role changes and supports staff deactivation [33m 537[2mms[22m[39m
+ [32m✓[39m api/platform.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 6771[2mms[22m[39m
+     [33m[2m✓[22m[39m stores contact and privacy-conscious protection requests without a case narrative [33m 954[2mms[22m[39m
+     [33m[2m✓[22m[39m stores volunteer and partnership requests in their respective queues [33m 970[2mms[22m[39m
+     [33m[2m✓[22m[39m hashes newsletter unsubscribe tokens and makes unsubscribe idempotent [33m 1032[2mms[22m[39m
+     [33m[2m✓[22m[39m requires independent approval and super-admin publication for high-risk pages [33m 1290[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a pledge out of confirmed totals until authorised reconciliation [33m 945[2mms[22m[39m
+[90mstdout[2m | api/oidc-integration.test.ts[2m > [22m[2mASMI-controlled OIDC login[2m > [22m[2muses discovery, PKCE, state, nonce and a verified email to create an auditable staff session
+[22m[39m{"ts":"2026-12-04T12:49:34.025Z","level":"info","requestId":"55096758-c1e7-4756-9ccd-d5bda1900315","msg":"request","method":"GET","path":"/api/auth/login","status":302,"durationMs":55}
+
+[90mstdout[2m | api/oidc-integration.test.ts[2m > [22m[2mASMI-controlled OIDC login[2m > [22m[2muses discovery, PKCE, state, nonce and a verified email to create an auditable staff session
+[22m[39m{"ts":"2026-12-04T12:49:34.134Z","level":"info","requestId":"8eb7093c-487c-4ec6-8b99-e1192c56fafd","msg":"request","method":"GET","path":"/api/oauth/callback","status":302,"durationMs":106}
+
+[90mstdout[2m | api/oidc-integration.test.ts[2m > [22m[2mASMI-controlled OIDC login[2m > [22m[2muses discovery, PKCE, state, nonce and a verified email to create an auditable staff session
+[22m[39m{"ts":"2026-12-04T12:49:34.284Z","level":"info","requestId":"8ce04dce-d1ec-4604-95e8-b8c12942f995","msg":"request","method":"GET","path":"/api/trpc/auth.me","status":200,"durationMs":149}
+
+[90mstdout[2m | api/oidc-integration.test.ts[2m > [22m[2mASMI-controlled OIDC login[2m > [22m[2mrejects a callback without its signed, unexpired transaction cookie
+[22m[39m{"ts":"2026-12-04T12:49:34.372Z","level":"info","requestId":"bcceaa36-ebeb-4f37-aee0-601d26be1c32","msg":"request","method":"GET","path":"/api/oauth/callback","status":302,"durationMs":1}
+
+ [32m✓[39m api/oidc-integration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1506[2mms[22m[39m
+     [33m[2m✓[22m[39m uses discovery, PKCE, state, nonce and a verified email to create an auditable staff session [33m 412[2mms[22m[39m
+(node:6614) Warning: NodeVersionSupportWarning: The AWS SDK for JavaScript (v3)
+versions published after the first week of January 2027
+will require node >=22. You are running node v20.20.2.
+
+To continue receiving updates to AWS services, bug fixes,
+and security updates please upgrade to node >=22.
+
+More information can be found at: https://a.co/c895JFp
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m api/media-storage.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+ [32m✓[39m api/session-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m api/security.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+[90mstderr[2m | api/redirect-resilience.test.ts[2m > [22m[2mlegacy redirect resilience[2m > [22m[2mreturns a bounded cache miss instead of throwing when no redirect cache exists
+[22m[39m{"ts":"2026-12-04T12:49:35.355Z","level":"error","msg":"legacy redirect lookup failed","path":"/en/not-a-real-page","error":"Test-only redirect store outage"}
+
+ [32m✓[39m api/redirect-resilience.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/components/WarningGuide.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m api/public-safety.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/content/site.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m38 passed[39m[22m[90m (38)[39m
+[2m   Start at [22m 20:49:13
+[2m   Duration [22m 22.46s[2m (transform 1.07s, setup 0ms, import 2.32s, tests 19.07s, environment 1ms)[22m
+

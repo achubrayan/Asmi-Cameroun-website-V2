@@ -1,0 +1,62 @@
+{
+  "executedAt": "2026-12-04T12:48:33.509Z",
+  "target": "locally built Netlify Functions bundle with configured non-production database",
+  "checks": [
+    {
+      "path": "/en",
+      "status": 200,
+      "serverRenderedRoot": true,
+      "language": true
+    },
+    {
+      "path": "/fr",
+      "status": 200,
+      "serverRenderedRoot": true,
+      "language": true
+    },
+    {
+      "path": "/fr/a-propos",
+      "status": 200,
+      "serverRenderedRoot": true,
+      "language": true
+    },
+    {
+      "path": "/en/not-a-real-page",
+      "status": 404,
+      "noindex": true
+    },
+    {
+      "path": "/about",
+      "status": 301,
+      "location": "/en/about"
+    },
+    {
+      "path": "tRPC public.page",
+      "status": 200,
+      "returnedPublishedAbout": true
+    },
+    {
+      "path": "anonymous admin.overview",
+      "status": 401,
+      "rejected": true
+    },
+    {
+      "path": "forms.contact",
+      "status": 200,
+      "reference": "ASMI-C-6030001",
+      "accepted": true
+    },
+    {
+      "path": "database persistence read-back",
+      "persisted": true,
+      "category": "general",
+      "reviewStatus": "new"
+    },
+    {
+      "path": "scheduled notifications",
+      "status": 200,
+      "body": "{\"processed\":0}"
+    }
+  ],
+  "result": "PASS"
+}

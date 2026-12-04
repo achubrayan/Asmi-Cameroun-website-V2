@@ -1,0 +1,3 @@
+Error: Seed refused: the target database already contains pages. Use a newly migrated empty database. SEED_ALLOW_EXISTING=yes is an explicit staging-only override; existing editorial fields are still preserved.
+    at seed (/mnt/agents/output/app/db/seed.ts:208:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)

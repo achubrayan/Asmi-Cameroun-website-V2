@@ -1,0 +1,47 @@
+{
+  "executedAt": "2026-12-03T08:05:11.697Z",
+  "environment": "newly created empty non-production MySQL-compatible database",
+  "migrationCommand": "npm run db:migrate",
+  "seedCommand": "npx tsx db/seed.ts",
+  "physicalTableCountIncludingDrizzleJournal": 24,
+  "applicationTableCount": 23,
+  "requiredTablesMissing": [],
+  "appliedMigrationRecords": 3,
+  "seedCounts": {
+    "pages": 38,
+    "pageBlocks": 3,
+    "programmes": 4,
+    "newsArticles": 4,
+    "resources": 6,
+    "events": 2,
+    "teamProfiles": 6,
+    "publicPolicies": 3,
+    "redirects": 47,
+    "donationPledges": 1,
+    "collaborationRecords": 2,
+    "siteSettings": 2
+  },
+  "programmeImplementationStatuses": [
+    {
+      "status": "under_development",
+      "count": 3
+    },
+    {
+      "status": "proposed_seeking_funding",
+      "count": 1
+    }
+  ],
+  "migratedAggregate": [
+    {
+      "amountFcfa": 107000,
+      "confirmedAmountFcfa": 107000,
+      "status": "confirmed",
+      "reconciliationRequired": true
+    }
+  ],
+  "populatedSeedRetry": {
+    "refusedAsExpected": true,
+    "pagesRemaining": 38
+  },
+  "result": "PASS"
+}

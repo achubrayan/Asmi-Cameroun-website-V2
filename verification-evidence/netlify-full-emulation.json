@@ -1,0 +1,79 @@
+{
+  "executedAt": "2026-12-04T12:47:25.127Z",
+  "target": "local Netlify CLI production emulation under Node 22 at http://127.0.0.1:8894; hostedDeployment=false",
+  "redirects": {
+    "expected": 47,
+    "passed": 47,
+    "failures": []
+  },
+  "assets": {
+    "expected": 50,
+    "passed": 50,
+    "failures": []
+  },
+  "pages": [
+    {
+      "path": "/en",
+      "status": 200,
+      "durationMs": 838,
+      "passed": true
+    },
+    {
+      "path": "/fr",
+      "status": 200,
+      "durationMs": 917,
+      "passed": true
+    },
+    {
+      "path": "/fr/a-propos",
+      "status": 200,
+      "durationMs": 862,
+      "passed": true
+    },
+    {
+      "path": "/en/not-a-real-page",
+      "status": 404,
+      "noindex": true,
+      "durationMs": 3570,
+      "passed": true
+    },
+    {
+      "path": "/en/not-a-real-page.html",
+      "status": 404,
+      "noindex": true,
+      "durationMs": 732,
+      "passed": true
+    },
+    {
+      "path": "/en/not-a-real-page.htm",
+      "status": 404,
+      "noindex": true,
+      "durationMs": 734,
+      "passed": true
+    },
+    {
+      "path": "/en/not-a-real-page/index.html",
+      "status": 404,
+      "noindex": true,
+      "durationMs": 1009,
+      "passed": true
+    },
+    {
+      "path": "/en/not-a-real-page/index.htm",
+      "status": 404,
+      "noindex": true,
+      "durationMs": 723,
+      "passed": true
+    }
+  ],
+  "requestTimeoutMs": 25000,
+  "logo": {
+    "path": "/assets/brand/asmi-logo-transparent.png",
+    "sha256": "276aa845a2dc55776c943eece564072c1307c5267df59f1f07fc85af0fa1afc1",
+    "expected": "276aa845a2dc55776c943eece564072c1307c5267df59f1f07fc85af0fa1afc1",
+    "passed": true
+  },
+  "result": "PASS",
+  "runtime": "Netlify CLI 26.2.0 executed with Node 22",
+  "correction": "Resilient redirect-cache misses prevent a redirect-store outage from converting unknown pages into HTTP 500; the emulator itself was run with its required Node 22 runtime."
+}

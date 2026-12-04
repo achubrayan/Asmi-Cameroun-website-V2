@@ -1,0 +1,67 @@
+{
+  "result": "PASS_WITH_HOSTED_CHECKS_OUTSTANDING",
+  "verifiedAt": "2026-12-04",
+  "target": "Continuous production build served locally on port 3108 against the seeded MySQL-compatible test database",
+  "browserChecks": {
+    "homeDesktop": {
+      "route": "/en",
+      "viewport": "1440x1000",
+      "horizontalOverflow": false,
+      "officialLogoLoaded": true,
+      "brokenImages": [],
+      "visualReview": "Passed; logo, hero photograph, content sections and footer are visible and correctly framed."
+    },
+    "homeTablet": {
+      "route": "/en",
+      "viewport": "768x1024",
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "visualReview": "Passed; responsive navigation, institutional content and hero photograph are visible."
+    },
+    "homeMobile": {
+      "route": "/en",
+      "viewport": "375x812",
+      "documentWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "visualReview": "Passed; no clipped page content or horizontal scrolling. Safety slogan, navigation, hero photograph and programme content are visible."
+    },
+    "aboutDesktop": {
+      "route": "/en/about",
+      "viewport": "1440x1000",
+      "horizontalOverflow": false,
+      "loadedPhotographs": 5,
+      "brokenImages": [],
+      "visualReview": "Passed after every lazy-loaded image was scrolled into view before the full-page capture. All five photographs are visible and appropriately framed."
+    },
+    "galleryMobile": {
+      "route": "/en/gallery",
+      "viewport": "375x812",
+      "horizontalOverflow": false,
+      "loadedPhotographs": 11,
+      "brokenImages": [],
+      "visualReview": "Passed after every lazy-loaded image was scrolled into view before the full-page capture. All eleven distinct supplied photographs are visible, including the final two CPHIA portraits."
+    },
+    "staffLoginDesktop": {
+      "route": "/login",
+      "viewport": "1440x1000",
+      "visualReview": "Passed; official logo and provider-neutral secure sign-in interface are visible. No authenticated CMS workflow was demonstrated in this browser run."
+    }
+  },
+  "console": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "officialLogoSha256": "276aa845a2dc55776c943eece564072c1307c5267df59f1f07fc85af0fa1afc1",
+  "screenshots": [
+    "verification-screenshots/home-desktop.png",
+    "verification-screenshots/home-tablet.png",
+    "verification-screenshots/home-mobile.png",
+    "verification-screenshots/about-desktop.png",
+    "verification-screenshots/gallery-mobile.png",
+    "verification-screenshots/staff-login-desktop.png"
+  ],
+  "captureNote": "An initial full-page capture contained unpainted lazy-image placeholders although the image requests later completed. The final gallery and About captures explicitly scrolled every image into view and were then visually inspected; no application asset or cropping change was required.",
+  "boundary": "These are local production-build browser checks, not a hosted Netlify deployment, independent WCAG audit, real OIDC-provider login, or full authenticated CMS demonstration."
+}

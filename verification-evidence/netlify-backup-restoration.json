@@ -1,0 +1,126 @@
+{
+  "executedAt": "2026-12-04T07:39:23.103Z",
+  "isolation": "two newly provisioned empty non-production databases; both removed after verification",
+  "migrationCommand": "npm run db:migrate",
+  "seedCommand": "npx tsx db/seed.ts",
+  "checks": [
+    {
+      "step": "fresh migration and seed",
+      "passed": true
+    },
+    {
+      "step": "logical backup and clean-database restoration",
+      "passed": true
+    },
+    {
+      "step": "cold function write before local rebuild",
+      "passed": true,
+      "reference": "ASMI-C-1"
+    },
+    {
+      "step": "new cold function process after local rebuild",
+      "passed": true,
+      "persistedRows": 1
+    }
+  ],
+  "logicalBackup": {
+    "applicationTables": 23,
+    "rowCounts": {
+      "auditLogs": {
+        "source": 0,
+        "restored": 0
+      },
+      "collaborationRecords": {
+        "source": 2,
+        "restored": 2
+      },
+      "contactEnquiries": {
+        "source": 0,
+        "restored": 0
+      },
+      "donationPledges": {
+        "source": 1,
+        "restored": 1
+      },
+      "events": {
+        "source": 2,
+        "restored": 2
+      },
+      "mediaAssets": {
+        "source": 0,
+        "restored": 0
+      },
+      "newsArticles": {
+        "source": 4,
+        "restored": 4
+      },
+      "newsletterSubscribers": {
+        "source": 0,
+        "restored": 0
+      },
+      "notificationDeliveries": {
+        "source": 0,
+        "restored": 0
+      },
+      "pageBlocks": {
+        "source": 3,
+        "restored": 3
+      },
+      "pages": {
+        "source": 38,
+        "restored": 38
+      },
+      "partnershipEnquiries": {
+        "source": 0,
+        "restored": 0
+      },
+      "programmeUpdates": {
+        "source": 0,
+        "restored": 0
+      },
+      "programmes": {
+        "source": 4,
+        "restored": 4
+      },
+      "publicDatasets": {
+        "source": 0,
+        "restored": 0
+      },
+      "publicPolicies": {
+        "source": 3,
+        "restored": 3
+      },
+      "redirects": {
+        "source": 47,
+        "restored": 47
+      },
+      "researchReports": {
+        "source": 0,
+        "restored": 0
+      },
+      "resources": {
+        "source": 6,
+        "restored": 6
+      },
+      "siteSettings": {
+        "source": 2,
+        "restored": 2
+      },
+      "teamProfiles": {
+        "source": 6,
+        "restored": 6
+      },
+      "users": {
+        "source": 0,
+        "restored": 0
+      },
+      "volunteerApplications": {
+        "source": 0,
+        "restored": 0
+      }
+    },
+    "mismatches": []
+  },
+  "hostedRedeploymentTested": false,
+  "result": "PASS"
+}

@@ -1,0 +1,56 @@
+{
+  "executedAt": "2026-12-03T08:15:49.200Z",
+  "environment": "isolated non-production staging; latest production bundle; confirmed latest server process",
+  "results": [
+    {
+      "name": "English homepage cold-start HTML",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "French homepage localized HTML",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "French About server HTML",
+      "result": "PASS",
+      "detail": "HTTP 200; /fr/a-propos"
+    },
+    {
+      "name": "Article canonical, hreflang, Open Graph and Article JSON-LD",
+      "result": "PASS",
+      "detail": "HTTP 200; /en/news/cphia-2026-addis-ababa"
+    },
+    {
+      "name": "Unknown route is real noindex 404",
+      "result": "PASS",
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "/sitemap.xml production response",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "/robots.txt production response",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "/sw.js production response",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "All active seeded legacy redirects",
+      "result": "PASS",
+      "detail": "47 checked; 0 failures"
+    },
+    {
+      "name": "All preserved public assets over HTTP",
+      "result": "PASS",
+      "detail": "50 checked; 0 failures"
+    }
+  ]
+}

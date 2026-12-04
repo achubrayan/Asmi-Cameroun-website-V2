@@ -1,0 +1,28 @@
+{
+  "executedAt": "2026-12-04T12:40:32.788Z",
+  "target": "built Netlify site function with an intentionally unavailable non-production database endpoint",
+  "checks": [
+    {
+      "path": "/en/not-a-real-page",
+      "status": 404,
+      "noindex": true,
+      "stagingCanonical": true
+    },
+    {
+      "path": "/en/not-a-real-page/index.html",
+      "status": 404,
+      "noindex": true
+    },
+    {
+      "path": "/about with redirect store unavailable",
+      "status": 404
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "stagingSitemap": true
+    }
+  ],
+  "result": "PASS",
+  "interpretation": "A redirect-store outage no longer converts unknown pages into HTTP 500. Dynamic content that genuinely requires the database is not claimed available during an outage."
+}

@@ -1,0 +1,13 @@
+{
+  "executedAt": "2026-12-04T07:52:18.747Z",
+  "mode": "local Netlify CLI production emulation of existing verified build",
+  "checks": {
+    "englishSSR": true,
+    "frenchSSR": true,
+    "logoSha256": "276aa845a2dc55776c943eece564072c1307c5267df59f1f07fc85af0fa1afc1",
+    "legacyRedirectStatus": 301,
+    "databaseApi": true
+  },
+  "hostedDeployment": false,
+  "result": "PASS"
+}

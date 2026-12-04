@@ -1,0 +1,628 @@
+⬥ Ignored general context env var: LANG (defined in process)
+⬥ Ignored .env file env var: APP_ID (defined in process)
+⬥ Ignored .env file env var: APP_SECRET (defined in process)
+⬥ Ignored .env file env var: KIMI_AGENTGW_API_KEY (defined in process)
+⬥ Ignored .env file env var: KIMI_AGENTGW_BASE_URL (defined in process)
+⬥ Ignored .env file env var: KIMI_AUTH_URL (defined in process)
+⬥ Ignored .env file env var: KIMI_OPEN_URL (defined in process)
+⬥ Ignored .env file env var: KIMI_STORAGE_RESOURCE_ID (defined in process)
+⬥ Ignored .env file env var: OWNER_UNION_ID (defined in process)
+⬥ Injected netlify.toml file env vars: NODE_VERSION
+⬥ Injected .env file env vars: VITE_APP_ID, DATABASE_URL, VITE_KIMI_AUTH_URL, EMAIL_TRANSPORT
+⬥ Using simple static server because '[dev.framework]' was set to '#static'
+⬥ Running static server from "app/dist/public"
+⬥ Building project for production
+⬥ Changes will not be hot-reloaded, so if you need to rebuild your project you must exit and run 'netlify serve' again
+​
+Netlify Build                                                 
+────────────────────────────────────────────────────────────────
+​
+❯ Version
+  @netlify/build 35.15.0
+​
+❯ Flags
+  configPath: /mnt/agents/output/app/netlify.toml
+  offline: true
+  outputConfigPath: /mnt/agents/output/app/.netlify/netlify.toml
+​
+❯ Current directory
+  /mnt/agents/output/app
+​
+❯ Config file
+  /mnt/agents/output/app/netlify.toml
+​
+❯ Context
+  production
+​
+build.command from netlify.toml                               
+────────────────────────────────────────────────────────────────
+​
+$ node -e "console.log('Using existing verified build')"
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Using existing verified build
+​
+(build.command completed in 32ms)
+​
+Functions bundling                                            
+────────────────────────────────────────────────────────────────
+​
+Packaging Functions from netlify/functions-dist directory:
+ - notifications.js
+ - site.js
+​
+​
+(Functions bundling completed in 8.3s)
+​
+Netlify Build Complete                                        
+────────────────────────────────────────────────────────────────
+​
+(Netlify Build completed in 8.4s)
+
+⬥ Static server listening to 3999
+
+   ╭─────────────────────── ⬥  ────────────────────────╮
+   │                                                   │
+   │   Local dev server ready: http://localhost:8893   │
+   │                                                   │
+   ╰───────────────────────────────────────────────────╯
+
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 77 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 66 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 71 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 71 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 74 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 79 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 74 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 72 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 71 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 77 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 79 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 79 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 79 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 77 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 75 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 75 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 71 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 78 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 83 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 78 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 70 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 73 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 69 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 74 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 78 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 73 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 73 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 75 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 74 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 67 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 75 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 71 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 70 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 73 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 76 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 78 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 75 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 68 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 74 ms.
+Request from ::ffff:127.0.0.1: GET /en
+
+⬥ Function site has returned an error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+Error: Cannot find module '/mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-bootstrap.mjs' imported from /mnt/agents/output/app/.netlify/functions-serve/.unzipped/site/___netlify-entry-point.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:283:11)
+    at moduleResolve (node:internal/modules/esm/resolve:952:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:708:12)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:657:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:640:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:264:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:168:49)
+
+Response with status 500 in 69 ms.

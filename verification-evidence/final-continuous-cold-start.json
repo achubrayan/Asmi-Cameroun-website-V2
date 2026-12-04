@@ -1,0 +1,31 @@
+{
+  "executedAt": "2026-12-04T08:09:13.197Z",
+  "runtime": "continuous Node production bundle",
+  "checks": [
+    {
+      "name": "English SSR",
+      "path": "/en",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "French SSR",
+      "path": "/fr",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "public API",
+      "path": "/api/trpc/public.page?input=%7B%22json%22%3A%7B%22slug%22%3A%22about%22%2C%22language%22%3A%22en%22%7D%7D",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "unknown page",
+      "path": "/en/definitely-not-a-page",
+      "status": 404,
+      "passed": true
+    }
+  ],
+  "result": "PASS"
+}

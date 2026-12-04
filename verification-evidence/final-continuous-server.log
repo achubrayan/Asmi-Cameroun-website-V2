@@ -1,0 +1,2 @@
+{"ts":"2026-12-04T08:09:11.228Z","level":"info","msg":"Server running on http://localhost:3108/"}
+{"ts":"2026-12-04T08:09:13.193Z","level":"info","requestId":"61dfb3f2-c26d-40d8-a0ba-3473039d53a0","msg":"request","method":"GET","path":"/api/trpc/public.page","status":200,"durationMs":169}
