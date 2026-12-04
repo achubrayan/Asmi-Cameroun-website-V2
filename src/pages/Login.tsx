@@ -1,0 +1,7 @@
+import { ArrowLeft, LockKeyhole, ShieldCheck } from "lucide-react";
+import { Link } from "react-router";
+import { OfficialLogo } from "@/components/UI";
+
+export default function Login() {
+  return <main className="login-page"><section className="login-brand-panel"><OfficialLogo alt="African Safe Migration Initiative – Cameroun" /><div><p className="eyebrow">Restricted institutional access</p><h1>Responsible publishing begins with accountable access.</h1><p>The ASMI staff workspace manages bilingual content, safeguarding-aware submissions, reviewed public data and the contribution pledge ledger.</p></div><p>Authorised staff only · every administrative mutation is audited</p></section><section className="login-form-panel"><div className="login-card"><ShieldCheck size={34} color="var(--green)" /><p className="eyebrow" style={{ marginTop: 25 }}>Secure authentication</p><h2>Sign in to the workspace.</h2><p>Use your authorised organisational identity. No public registration or shared administrator password is available.</p><button className="login-oauth" onClick={() => { window.location.href = "/api/auth/login?returnTo=%2Fadmin"; }}><LockKeyhole size={18} />Continue with secure sign-in</button><Link to="/en" className="login-back"><ArrowLeft size={15} />Return to the public website</Link><p className="login-security">Access alone does not grant publication rights. Independent approval, role permissions and audit controls remain in force.</p></div></section></main>;
+}
