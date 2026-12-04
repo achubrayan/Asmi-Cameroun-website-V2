@@ -1,0 +1,51 @@
+name: Verify ASMI application
+
+on:
+  pull_request:
+  push:
+    branches: [main, staging]
+
+concurrency:
+  group: asmi-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: asmi_ci_root
+          MYSQL_DATABASE: asmi_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pasmi_ci_root --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      NODE_ENV: test
+      APP_ID: asmi-ci
+      AUTH_SECRET: asmi-ci-only-session-secret-not-for-deployment
+      DATABASE_URL: mysql://root:asmi_ci_root@127.0.0.1:3306/asmi_ci
+      PUBLIC_ORIGIN: https://asmi.test
+      EMAIL_TRANSPORT: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run db:migrate
+      - run: npx tsx db/seed.ts
+      # The full 37-test suite also runs in the authorised integration environment.
+      # Exclude only the real Kimi object-provider lifecycle test here; GitHub's
+      # ephemeral runner has no Kimi storage credentials. The local S3 and OIDC
+      # integration tests still run against their real protocol test services.
+      - run: npm run test:ci
+      - run: npm run build:netlify
