@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1795811428631,
+      "tag": "0000_dapper_kulan_gath",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1796214934584,
+      "tag": "0001_smooth_iceman",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796282647124,
+      "tag": "0002_common_arachne",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+import {
+  bigint,
+  boolean,
+  int,
+  mysqlEnum,
+  mysqlTable,
+  serial,
+  text,
+  timestamp,
+  uniqueIndex,
+  varchar,
+} from "drizzle-orm/mysql-core";
+
+const workflowStatus = ["draft", "in_review", "approved", "published", "archived"] as const;
+const timestamps = {
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt")
+    .defaultNow()
+    .notNull()
+    .$onUpdate(() => new Date()),
+};
+
+export const users = mysqlTable("users", {
+  id: serial("id").primaryKey(),
+  unionId: varchar("unionId", { length: 255 }).notNull().unique(),
+  name: varchar("name", { length: 255 }),
+  email: varchar("email", { length: 320 }),
+  avatar: text("avatar"),
+  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  staffRole: mysqlEnum("staffRole", [
+    "staff",
+    "super_admin",
+    "communications_editor",
+    "programme_editor",
+    "data_reviewer",
+    "finance_reviewer",
+    "auditor",
+  ]).default("staff").notNull(),
+  disabledAt: timestamp("disabledAt"),
+  sessionRevokedAt: timestamp("sessionRevokedAt"),
+  ...timestamps,
+  lastSignInAt: timestamp("lastSignInAt").defaultNow().notNull(),
+});
+
+export const pages = mysqlTable("pages", {
+  id: serial("id").primaryKey(),
+  slugEn: varchar("slugEn", { length: 180 }).notNull().unique(),
+  slugFr: varchar("slugFr", { length: 180 }).notNull().unique(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  summaryEn: text("summaryEn").notNull(),
+  summaryFr: text("summaryFr").notNull(),
+  bodyEn: text("bodyEn"),
+  bodyFr: text("bodyFr"),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  highRisk: boolean("highRisk").default(false).notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const pageBlocks = mysqlTable("pageBlocks", {
+  id: serial("id").primaryKey(),
+  pageId: bigint("pageId", { mode: "number", unsigned: true }).notNull(),
+  blockKey: varchar("blockKey", { length: 120 }).notNull(),
+  blockType: mysqlEnum("blockType", ["hero", "rich_text", "pillars", "cta", "image", "links"]).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  visible: boolean("visible").default(true).notNull(),
+  configEn: text("configEn").notNull(),
+  configFr: text("configFr").notNull(),
+  ...timestamps,
+}, (table) => [
+  uniqueIndex("pageBlocks_page_key_unique").on(table.pageId, table.blockKey),
+]);
+
+export const programmes = mysqlTable("programmes", {
+  id: serial("id").primaryKey(),
+  slugEn: varchar("slugEn", { length: 180 }).notNull().unique(),
+  slugFr: varchar("slugFr", { length: 180 }).notNull().unique(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  summaryEn: text("summaryEn").notNull(),
+  summaryFr: text("summaryFr").notNull(),
+  backgroundEn: text("backgroundEn"),
+  backgroundFr: text("backgroundFr"),
+  objectivesEn: text("objectivesEn"),
+  objectivesFr: text("objectivesFr"),
+  activitiesEn: text("activitiesEn"),
+  activitiesFr: text("activitiesFr"),
+  targetGroupEn: text("targetGroupEn"),
+  targetGroupFr: text("targetGroupFr"),
+  geographyEn: varchar("geographyEn", { length: 255 }),
+  geographyFr: varchar("geographyFr", { length: 255 }),
+  pillar: mysqlEnum("pillar", ["prevention", "protection", "advocacy", "cross_cutting"]).notNull(),
+  implementationStatus: mysqlEnum("implementationStatus", [
+    "concept",
+    "under_development",
+    "proposed_seeking_funding",
+    "approved_pilot",
+    "active",
+    "completed",
+    "suspended",
+    "archived",
+  ]).default("concept").notNull(),
+  timelineEn: varchar("timelineEn", { length: 255 }),
+  timelineFr: varchar("timelineFr", { length: 255 }),
+  budgetFcfa: bigint("budgetFcfa", { mode: "number" }),
+  budgetApprovedForPublication: boolean("budgetApprovedForPublication").default(false).notNull(),
+  publicIndicatorsEn: text("publicIndicatorsEn"),
+  publicIndicatorsFr: text("publicIndicatorsFr"),
+  verifiedResultsEn: text("verifiedResultsEn"),
+  verifiedResultsFr: text("verifiedResultsFr"),
+  responsibleFunctionEn: varchar("responsibleFunctionEn", { length: 255 }),
+  responsibleFunctionFr: varchar("responsibleFunctionFr", { length: 255 }),
+  featured: boolean("featured").default(false).notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const programmeUpdates = mysqlTable("programmeUpdates", {
+  id: serial("id").primaryKey(),
+  programmeId: bigint("programmeId", { mode: "number", unsigned: true }).notNull(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  bodyEn: text("bodyEn").notNull(),
+  bodyFr: text("bodyFr").notNull(),
+  updateDate: timestamp("updateDate").notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  ...timestamps,
+});
+
+export const newsArticles = mysqlTable("newsArticles", {
+  id: serial("id").primaryKey(),
+  slugEn: varchar("slugEn", { length: 180 }).notNull().unique(),
+  slugFr: varchar("slugFr", { length: 180 }).notNull().unique(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  excerptEn: text("excerptEn").notNull(),
+  excerptFr: text("excerptFr").notNull(),
+  bodyEn: text("bodyEn").notNull(),
+  bodyFr: text("bodyFr").notNull(),
+  categoryEn: varchar("categoryEn", { length: 120 }).notNull(),
+  categoryFr: varchar("categoryFr", { length: 120 }).notNull(),
+  imagePath: varchar("imagePath", { length: 512 }),
+  imageAltEn: varchar("imageAltEn", { length: 255 }),
+  imageAltFr: varchar("imageAltFr", { length: 255 }),
+  featured: boolean("featured").default(false).notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const events = mysqlTable("events", {
+  id: serial("id").primaryKey(),
+  slugEn: varchar("slugEn", { length: 180 }).notNull().unique(),
+  slugFr: varchar("slugFr", { length: 180 }).notNull().unique(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  descriptionEn: text("descriptionEn").notNull(),
+  descriptionFr: text("descriptionFr").notNull(),
+  locationEn: varchar("locationEn", { length: 255 }),
+  locationFr: varchar("locationFr", { length: 255 }),
+  startsAt: timestamp("startsAt").notNull(),
+  endsAt: timestamp("endsAt"),
+  eventStatus: mysqlEnum("eventStatus", ["upcoming", "completed", "postponed", "cancelled"]).notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const resources = mysqlTable("resources", {
+  id: serial("id").primaryKey(),
+  slugEn: varchar("slugEn", { length: 180 }).notNull().unique(),
+  slugFr: varchar("slugFr", { length: 180 }).notNull().unique(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  summaryEn: text("summaryEn").notNull(),
+  summaryFr: text("summaryFr").notNull(),
+  bodyEn: text("bodyEn").notNull(),
+  bodyFr: text("bodyFr").notNull(),
+  categoryEn: varchar("categoryEn", { length: 160 }).notNull(),
+  categoryFr: varchar("categoryFr", { length: 160 }).notNull(),
+  downloadPath: varchar("downloadPath", { length: 512 }),
+  lastReviewedAt: timestamp("lastReviewedAt"),
+  referencesText: text("referencesText"),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const researchReports = mysqlTable("researchReports", {
+  id: serial("id").primaryKey(),
+  slugEn: varchar("slugEn", { length: 180 }).notNull().unique(),
+  slugFr: varchar("slugFr", { length: 180 }).notNull().unique(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  abstractEn: text("abstractEn").notNull(),
+  abstractFr: text("abstractFr").notNull(),
+  methodologyEn: text("methodologyEn"),
+  methodologyFr: text("methodologyFr"),
+  sourceLabel: varchar("sourceLabel", { length: 255 }),
+  downloadPath: varchar("downloadPath", { length: 512 }),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const publicDatasets = mysqlTable("publicDatasets", {
+  id: serial("id").primaryKey(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  descriptionEn: text("descriptionEn").notNull(),
+  descriptionFr: text("descriptionFr").notNull(),
+  sourceLabel: varchar("sourceLabel", { length: 255 }).notNull(),
+  methodology: text("methodology").notNull(),
+  aggregationLevel: varchar("aggregationLevel", { length: 255 }).notNull(),
+  categoryEn: varchar("categoryEn", { length: 160 }).default("Approved evidence").notNull(),
+  categoryFr: varchar("categoryFr", { length: 160 }).default("Données approuvées").notNull(),
+  dataJson: text("dataJson").notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }).notNull(),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const teamProfiles = mysqlTable("teamProfiles", {
+  id: serial("id").primaryKey(),
+  fullName: varchar("fullName", { length: 255 }).notNull().unique(),
+  statutoryRoleEn: varchar("statutoryRoleEn", { length: 255 }),
+  statutoryRoleFr: varchar("statutoryRoleFr", { length: 255 }),
+  operationalRoleEn: varchar("operationalRoleEn", { length: 255 }),
+  operationalRoleFr: varchar("operationalRoleFr", { length: 255 }),
+  biographyEn: text("biographyEn"),
+  biographyFr: text("biographyFr"),
+  expertiseEn: text("expertiseEn"),
+  expertiseFr: text("expertiseFr"),
+  photoPath: varchar("photoPath", { length: 512 }),
+  publicApproved: boolean("publicApproved").default(false).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const collaborationRecords = mysqlTable("collaborationRecords", {
+  id: serial("id").primaryKey(),
+  organisationName: varchar("organisationName", { length: 255 }).notNull().unique(),
+  relationshipStage: mysqlEnum("relationshipStage", [
+    "contacted",
+    "exploratory_discussion",
+    "letter_of_intent",
+    "informal_collaboration",
+    "formal_mou",
+    "confirmed_funded_partnership",
+    "implementing_partnership",
+  ]).notNull(),
+  publicNotesEn: text("publicNotesEn"),
+  publicNotesFr: text("publicNotesFr"),
+  logoApproved: boolean("logoApproved").default(false).notNull(),
+  verified: boolean("verified").default(false).notNull(),
+  displayPublic: boolean("displayPublic").default(false).notNull(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const mediaAssets = mysqlTable("mediaAssets", {
+  id: serial("id").primaryKey(),
+  storageKey: varchar("storageKey", { length: 512 }).notNull().unique(),
+  fileName: varchar("fileName", { length: 512 }).notNull(),
+  contentType: varchar("contentType", { length: 120 }).notNull(),
+  sizeBytes: bigint("sizeBytes", { mode: "number" }).notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }).notNull(),
+  sourceLabel: varchar("sourceLabel", { length: 255 }).notNull(),
+  usagePermission: varchar("usagePermission", { length: 255 }).notNull(),
+  consentStatus: varchar("consentStatus", { length: 255 }).notNull(),
+  publicationApproved: boolean("publicationApproved").default(false).notNull(),
+  altEn: varchar("altEn", { length: 255 }).notNull(),
+  altFr: varchar("altFr", { length: 255 }).notNull(),
+  restrictions: text("restrictions"),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ...timestamps,
+});
+
+export const volunteerApplications = mysqlTable("volunteerApplications", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 180 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  location: varchar("location", { length: 180 }).notNull(),
+  skills: text("skills").notNull(),
+  preferredArea: varchar("preferredArea", { length: 160 }).notNull(),
+  language: mysqlEnum("language", ["en", "fr"]).notNull(),
+  motivation: text("motivation").notNull(),
+  consentAt: timestamp("consentAt").notNull(),
+  reviewStatus: mysqlEnum("reviewStatus", ["new", "in_review", "accepted", "declined", "archived"]).default("new").notNull(),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  ...timestamps,
+});
+
+export const partnershipEnquiries = mysqlTable("partnershipEnquiries", {
+  id: serial("id").primaryKey(),
+  organisationName: varchar("organisationName", { length: 255 }).notNull(),
+  contactName: varchar("contactName", { length: 180 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  interest: varchar("interest", { length: 180 }).notNull(),
+  proposal: text("proposal").notNull(),
+  consentAt: timestamp("consentAt").notNull(),
+  reviewStatus: mysqlEnum("reviewStatus", ["new", "in_review", "responded", "archived"]).default("new").notNull(),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  ...timestamps,
+});
+
+export const contactEnquiries = mysqlTable("contactEnquiries", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 180 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  category: varchar("category", { length: 180 }).notNull(),
+  message: text("message").notNull(),
+  language: mysqlEnum("language", ["en", "fr"]).notNull(),
+  consentAt: timestamp("consentAt").notNull(),
+  reviewStatus: mysqlEnum("reviewStatus", ["new", "in_review", "responded", "archived"]).default("new").notNull(),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  ...timestamps,
+});
+
+export const newsletterSubscribers = mysqlTable("newsletterSubscribers", {
+  id: serial("id").primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  language: mysqlEnum("language", ["en", "fr"]).notNull(),
+  consentAt: timestamp("consentAt").notNull(),
+  subscriptionStatus: mysqlEnum("subscriptionStatus", ["active", "unsubscribed"]).default("active").notNull(),
+  unsubscribeTokenHash: varchar("unsubscribeTokenHash", { length: 64 }).notNull(),
+  unsubscribedAt: timestamp("unsubscribedAt"),
+  ...timestamps,
+});
+
+export const donationPledges = mysqlTable("donationPledges", {
+  id: serial("id").primaryKey(),
+  displayName: varchar("displayName", { length: 180 }).notNull(),
+  contact: varchar("contact", { length: 320 }),
+  amountFcfa: bigint("amountFcfa", { mode: "number" }).notNull(),
+  showFirstName: boolean("showFirstName").default(false).notNull(),
+  consentAt: timestamp("consentAt"),
+  pledgeStatus: mysqlEnum("pledgeStatus", ["pledged", "confirmed", "cancelled", "rejected", "legacy_aggregate"]).default("pledged").notNull(),
+  confirmedAmountFcfa: bigint("confirmedAmountFcfa", { mode: "number" }),
+  confirmedAt: timestamp("confirmedAt"),
+  financeReviewerId: bigint("financeReviewerId", { mode: "number", unsigned: true }),
+  reconciliationNote: text("reconciliationNote"),
+  ...timestamps,
+});
+
+export const siteSettings = mysqlTable("siteSettings", {
+  id: serial("id").primaryKey(),
+  settingKey: varchar("settingKey", { length: 180 }).notNull().unique(),
+  valueText: text("valueText").notNull(),
+  draftValueText: text("draftValueText"),
+  publicVisible: boolean("publicVisible").default(false).notNull(),
+  status: mysqlEnum("status", workflowStatus).default("published").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  updatedBy: bigint("updatedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const publicPolicies = mysqlTable("publicPolicies", {
+  id: serial("id").primaryKey(),
+  titleEn: varchar("titleEn", { length: 255 }).notNull(),
+  titleFr: varchar("titleFr", { length: 255 }).notNull(),
+  version: varchar("version", { length: 80 }).notNull(),
+  approvedAt: timestamp("approvedAt"),
+  filePath: varchar("filePath", { length: 512 }).notNull().unique(),
+  status: mysqlEnum("status", workflowStatus).default("draft").notNull(),
+  ownerId: bigint("ownerId", { mode: "number", unsigned: true }),
+  reviewedBy: bigint("reviewedBy", { mode: "number", unsigned: true }),
+  approvedBy: bigint("approvedBy", { mode: "number", unsigned: true }),
+  publishedAt: timestamp("publishedAt"),
+  ...timestamps,
+});
+
+export const notificationDeliveries = mysqlTable("notificationDeliveries", {
+  id: serial("id").primaryKey(),
+  dedupeKey: varchar("dedupeKey", { length: 190 }).notNull().unique(),
+  submissionKind: varchar("submissionKind", { length: 80 }).notNull(),
+  submissionId: bigint("submissionId", { mode: "number", unsigned: true }).notNull(),
+  notificationType: mysqlEnum("notificationType", ["administrative_alert", "subscriber_confirmation"]).notNull(),
+  recipient: varchar("recipient", { length: 320 }).notNull(),
+  subject: varchar("subject", { length: 255 }).notNull(),
+  textBody: text("textBody").notNull(),
+  status: mysqlEnum("status", ["pending", "sent", "failed", "retry_scheduled"]).default("pending").notNull(),
+  transport: varchar("transport", { length: 80 }).default("not_configured").notNull(),
+  attempts: int("attempts").default(0).notNull(),
+  maxAttempts: int("maxAttempts").default(3).notNull(),
+  nextAttemptAt: timestamp("nextAttemptAt"),
+  providerMessageId: varchar("providerMessageId", { length: 255 }),
+  lastError: text("lastError"),
+  sentAt: timestamp("sentAt"),
+  ...timestamps,
+});
+
+export const redirects = mysqlTable("redirects", {
+  id: serial("id").primaryKey(),
+  legacyPath: varchar("legacyPath", { length: 512 }).notNull().unique(),
+  destination: varchar("destination", { length: 512 }).notNull(),
+  permanent: boolean("permanent").default(true).notNull(),
+  active: boolean("active").default(true).notNull(),
+  ...timestamps,
+});
+
+export const auditLogs = mysqlTable("auditLogs", {
+  id: serial("id").primaryKey(),
+  actorId: bigint("actorId", { mode: "number", unsigned: true }),
+  action: varchar("action", { length: 180 }).notNull(),
+  entityType: varchar("entityType", { length: 120 }).notNull(),
+  entityId: varchar("entityId", { length: 80 }),
+  detailsJson: text("detailsJson"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type User = typeof users.$inferSelect;
+export type InsertUser = typeof users.$inferInsert;
+export type Programme = typeof programmes.$inferSelect;
+export type NewsArticle = typeof newsArticles.$inferSelect;
+export type Resource = typeof resources.$inferSelect;
+export type PublicDataset = typeof publicDatasets.$inferSelect;
