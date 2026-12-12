@@ -7,7 +7,7 @@ import { frenchPages } from "../../src/content/fr";
 import { env } from "./env";
 
 const SITE_ORIGIN = env.publicOrigin;
-const DEFAULT_IMAGE = "/assets/social/asmi-og-preview.jpg";
+const DEFAULT_IMAGE = "/assets/icons/icon-512.png";
 
 type Seo = {
   title: string;
@@ -166,7 +166,8 @@ export async function renderPublicHtml(template: string, pathname: string) {
   const alternate = `${SITE_ORIGIN}${seo.alternatePath}`;
   const english = seo.lang === "en" ? canonical : alternate;
   const french = seo.lang === "fr" ? canonical : alternate;
-  const structured = seo.article ? { "@context": "https://schema.org", "@type": "Article", headline: seo.title, description: seo.description, inLanguage: seo.lang, mainEntityOfPage: canonical, image: localUrl(seo.image), datePublished: seo.article.publishedAt?.toISOString(), dateModified: (seo.article.modifiedAt ?? seo.article.publishedAt)?.toISOString(), articleSection: seo.article.section, author: organisationData(), publisher: organisationData() } : organisationData();
+  const imageUrl = localUrl(seo.image);
+  const structured = seo.article ? { "@context": "https://schema.org", "@type": "Article", headline: seo.title, description: seo.description, inLanguage: seo.lang, mainEntityOfPage: canonical, image: imageUrl, datePublished: seo.article.publishedAt?.toISOString(), dateModified: (seo.article.modifiedAt ?? seo.article.publishedAt)?.toISOString(), articleSection: seo.article.section, author: organisationData(), publisher: organisationData() } : organisationData();
   const json = JSON.stringify(structured).replace(/</g, "\\u003c");
   let html = template.replace(/<html lang="[^"]+">/, `<html lang="${seo.lang}">`);
   html = html.replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(seo.title)} | ASMI-Cameroun</title>`);
@@ -174,7 +175,10 @@ export async function renderPublicHtml(template: string, pathname: string) {
   html = html.replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeHtml(seo.title)}">`);
   html = html.replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${escapeHtml(seo.description)}">`);
   html = html.replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${seo.article ? "article" : "website"}">`);
-  html = html.replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${localUrl(seo.image)}">`);
+  html = html.replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${escapeHtml(imageUrl)}">`);
+  if (imageUrl !== `${SITE_ORIGIN}${DEFAULT_IMAGE}`) {
+    html = html.replace(/<meta property="og:image:(width|height|alt)"[^>]*>\s*/g, "");
+  }
   html = html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, `<script type="application/ld+json">${json}</script>`);
   html = html.replace("</head>", `<meta property="og:url" content="${canonical}"><meta property="og:locale" content="${seo.lang === "en" ? "en_CM" : "fr_CM"}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${english}"><link rel="alternate" hreflang="fr" href="${french}"><link rel="alternate" hreflang="x-default" href="${english}"><meta name="robots" content="${status === 404 ? "noindex,follow" : "index,follow"}"></head>`);
   html = html.replace('<div id="root"></div>', `<div id="root"><header><a href="/${seo.lang}">ASMI-Cameroun</a>${navigation(seo.lang)}</header><main>${seo.body}</main><footer><a href="mailto:contact@asmi-cameroun.org">contact@asmi-cameroun.org</a><p>${seo.lang === "en" ? "Independent Cameroonian civil society association. This website is not an emergency service." : "Association camerounaise indépendante de la société civile. Ce site n’est pas un service d’urgence."}</p></footer></div>`);

@@ -56,10 +56,10 @@ export function usePageMeta(title: string, description: string, lang: Lang) {
     setMeta('meta[property="og:site_name"]', "content", "ASMI-Cameroun");
     setMeta('meta[property="og:locale"]', "content", lang === "en" ? "en_CM" : "fr_CM");
     setMeta('meta[property="og:url"]', "content", `${window.location.origin}${location.pathname}`);
-    setMeta('meta[property="og:image"]', "content", `${window.location.origin}/assets/social/asmi-og-preview.jpg`);
-    setMeta('meta[property="og:image:width"]', "content", "1200");
-    setMeta('meta[property="og:image:height"]', "content", "630");
-    setMeta('meta[property="og:image:alt"]', "content", "ASMI-Cameroun — Check before you pay. Check before you travel.");
+    setMeta('meta[property="og:image"]', "content", `${window.location.origin}/assets/icons/icon-512.png`);
+    setMeta('meta[property="og:image:width"]', "content", "512");
+    setMeta('meta[property="og:image:height"]', "content", "512");
+    setMeta('meta[property="og:image:alt"]', "content", "ASMI-Cameroun logo");
     setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
     setMeta('link[rel="canonical"]', "href", `${window.location.origin}${location.pathname}`);
     setMeta('link[rel="alternate"][hreflang="en"]', "href", `${window.location.origin}${enPath}`);
